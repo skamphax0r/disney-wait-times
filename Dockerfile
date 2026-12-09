@@ -1,9 +1,9 @@
-FROM python:3.11-alpine
+FROM registry.access.redhat.com/ubi9/python-312-minimal:latest
 
-WORKDIR /app
+WORKDIR /opt/app-root/src
 
 # The server uses only Python standard library modules (no pip requirements needed)
-COPY server.py index.html ./
+COPY --chown=1001:0 server.py index.html ./
 
 ENV PORT=8088 \
     PYTHONUNBUFFERED=1
